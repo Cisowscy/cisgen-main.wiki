@@ -1,0 +1,30 @@
+# Rozpoczęcie pracy na nowym komputerze
+
+## 1) Instalcacja IDE programistycznego
+![](./src/wiki.IDE.png)
+Tu nie ma jednego zdania który pakiet jest dobry a który zły, istnieje bezliku programów, a każdy daje nieco inne możliwości. Oto moja propozycja..
+
+### 1.A) (darmowe)  Microsoft Visual Studio Code Insiders & Atom Beta
+![](./src/wiki.IDE.ATOM-VSCODE.png)
+Oba te edytory zostały napisane w **JavaScript** przy wykorzystaniu biblioteki **Electron.Atom.io** (Electron wykorzystuje silnik kodu z **Google V8** a także **Google Chromium** i  ekosystem **node.js**) ich główną zaletą jest to że posiadają ogromną ilość pakietów rozszeżających, *Atom* posiada ich więcej, ale jest trudniejszy w obsłudze, jego GUI jest skromniejsze, natomiast **Visula Code** posiada ciekawą funkcję przy edycji plików **package.json** podpowiada obecną wersje dołaczanych w zależnościach bibliotek. Dodatkową cechą ułatwiającą pracę jest możliwość łatwego śledzenia lokalnych ścieżek do plików powiazanych. **Atom** oferuje takze ciekawe nażędzie szukania danej cześci kodu lubfrazy we wszystkich plikach znajdójących się w roboczym folderze/repozytorium. Na kożyść VS Code, przemawia także dostępność rozszeżeń umożliwiających podgląd kodu html, php, i md, oraz środowisko powiązane z githubem umożliwiające przejżyste śledzenie zmian w plikach. Oba te programy także są wyposażone w tryb narzędzi **Dev**, dobrze znany z Google Chrome. Zaletą Atoma natomiast jest większa możliwość konfiguracji projektaci w zasadzie jej w żaden sposób nie ograniczają :) 
+
+
+### 1.B) (płatne subskrypcje)  Adobe Dreamweaver 2017 & WebStorm 2016.3 - JetBrains
+![](./src/wiki.IDE.ADOBE-JETBRAINS.png)
+- Dreamweaver posiada wiele dodatków pomagających pracować nad designem strony, w zasadzie z jego zalet potrafię tylko wymienić narzędzie **Extract** umożliwiające tworzyć szablon strony html z wcześniej opracowanej kompozycji w **Photoshop**-ie, i może jeszcze sposób prezentowania okienka **zasobów** projektu, gdzie wszystko zostało podzielone na *grafiki*, *kolory*, *adresy URL*, *multimedia*, *skrypty*, *szablony* i *bibliotekę*.. i wygodną współpracę z bootstrap ..ale tu się kończą zalety i zaczyna sznur wad choćby brak możliwości dodawania pluginów choćby do Angulara czy Node.js :( .. i może ostatnia zaleta - **jest po polsku**
+- Zupełnie inaczej jest z WebStorm który ma ogromną ilość udogodnień pod kątęm JavaScripts choćby wsparcie dla Angular2 i Node.js i szereg innych 
+
+### 1.C) (darmowe) Microsoft Visual Studio  2017 Community Release Candidate (+ Blend)
+![](./src/wiki.IDE.MSVSC.png)
+Główną zaletą jest to że jest po polsku i darmowe oraz posiada własne narzędzie do projektowania interfejsu użytkownika opracowane **Blend**; a także szereg udogodnień serverowych i możliwość kompilowania dla Windows. jednakże interfejs i działanie jak dla mnie nie jest do końca zrozumiałe i przejżyste - pełno róznych udziwnień .. 
+
+## 2) Konsola
+Choć niedawno Microsof w najnowszej wersji swegoż systemu powprowadzał kika nowości w sprawie konsol, to jednak w dalszym ciągu, alternatywne rozwiązania są lepsze. Obecnie gdy to pisałem używałem **Windows 10 Pro Insider Preview Build 14986** który jako domyślną konsolę używa PowerShell, a także Bash z subsystemu Ubuntu 16.04.
+### Hyper / cmder / ConEmu
+![](./src/wiki.CMD.png)
+Wszystkie 3 pozwalają uruchomić kilka osobnych procesów w zakładkach i różnych środowisk, z tym że **Hyper** posiada w zasadzie nie ograniczone możliwości można w nim edytować i wyświetlać pliki i stron - został napisany w JavaScript przy wykorzystaniu biblioteki Electron. Natomiast **Cmder** bazuje na kodzie ConEmu, z tymże **ConEmu** ma więcej możliwości edycji, ale jest tylko emulatorem różnych konsoli, tym czasem Cmder, jest osobną konsolą zajmuje 4mb i nie wymaga instalacji.
+
+
+
+
+
