@@ -1,1 +1,1 @@
-1) [[Kompendium|Kompendium]]
+# 1. [[Kompendium|Kompendium]]
