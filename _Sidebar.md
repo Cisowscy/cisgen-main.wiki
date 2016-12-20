@@ -1,1 +1,1 @@
-# 1. [[Kompendium Wiedzy|Kompendium]]
+# 1. [[Kompendium..|Kompendium]]
