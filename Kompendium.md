@@ -17,14 +17,17 @@ Oba te edytory zostały napisane w **JavaScript** przy wykorzystaniu biblioteki 
 ### 1.C) (darmowe) Microsoft Visual Studio  2017 Community Release Candidate (+ Blend)
 ![](./src/wiki.IDE.MSVSC.png)
 Główną zaletą jest to że jest po polsku i darmowe oraz posiada własne narzędzie do projektowania interfejsu użytkownika opracowane **Blend**; a także szereg udogodnień serverowych i możliwość kompilowania dla Windows. jednakże interfejs i działanie jak dla mnie nie jest do końca zrozumiałe i przejżyste - pełno róznych udziwnień .. 
-
-## 2) Konsola
+* * *
+## 2) Instalacja Konsoli
 Choć niedawno Microsof w najnowszej wersji swegoż systemu powprowadzał kika nowości w sprawie konsol, to jednak w dalszym ciągu, alternatywne rozwiązania są lepsze. Obecnie gdy to pisałem używałem **Windows 10 Pro Insider Preview Build 14986** który jako domyślną konsolę używa PowerShell, a także Bash z subsystemu Ubuntu 16.04.
 ### Hyper / cmder / ConEmu
 ![](./src/wiki.CMD.png)
 Wszystkie 3 pozwalają uruchomić kilka osobnych procesów w zakładkach i różnych środowisk, z tym że **Hyper** posiada w zasadzie nie ograniczone możliwości można w nim edytować i wyświetlać pliki i stron - został napisany w JavaScript przy wykorzystaniu biblioteki Electron. Natomiast **Cmder** bazuje na kodzie ConEmu, z tymże **ConEmu** ma więcej możliwości edycji, ale jest tylko emulatorem różnych konsoli, tym czasem Cmder, jest osobną konsolą zajmuje 4mb i nie wymaga instalacji.
+* * *
+## 3) Instalacja Środowiska kontroli wersji
 
-
+### 3.A) Git i GitHub
+![](./src/wiki.GIT.png)
 
 
 
