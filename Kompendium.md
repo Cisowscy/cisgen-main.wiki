@@ -26,8 +26,12 @@ Wszystkie 3 pozwalają uruchomić kilka osobnych procesów w zakładkach i róż
 * * *
 ## 3) Instalacja Środowiska kontroli wersji
 
-### 3.A) Git i GitHub
+### 3.A) Git SCM i GitHub
 ![](./src/wiki.GIT.png)
+Podstawowym programem wymagaym do prawidłowego działania środowiska **Git** jest **Gitt for windows** i na jego stronie jest też pełna polskojęzyncza dokumentacja, dodatkowo pracę z humurą może ułatwić oficjalny program deskoptowy **GitHub** aczkolwiek dużo wygodniejsze są programy firm trzecich.. 
+### 3.B) Cycligent Git Tool / SourceTree / GitKraken
+![](./src/wiki.GIT2.png)
+Największą inuicję kontroli treści zapewnia **Cycligent Git Tool** prezentując interaktywny-diagram życia wersji, aczkolwiek niezauważyłem w nim schematu życia całego całego projektu wraz ze wszystkim rozgałesiami w tej kwesti na 2 miejscu jest **GitKrake** który posiada takie drzewko i pozwala na dynamiczną obsługę poprzez przeciąganie elementów w odpowiednie miejsca, egzekwo wraz z nim jest statyczny **SourceTree** kturego zaletą względem GitKrakena jest większa ilość opcji i łatwość do przełączania do konsoli.
 
 
 
