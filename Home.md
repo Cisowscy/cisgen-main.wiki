@@ -6,6 +6,7 @@
 
 ## 1.1) Instalcacja IDE programistycznego
 ![](./wiki/src/wiki.IDE.png)
+
 Tu nie ma jednego zdania który pakiet jest dobry a który zły, istnieje bezliku programów, a każdy daje nieco inne możliwości. Oto moja propozycja..
 
 ### 1.1.1) (darmowe)  Microsoft Visual Studio Code Insiders & Atom Beta
@@ -49,7 +50,7 @@ To środowisko uruchomieniowe zaprojektowane do tworzenia wysoce skalowalnych **
 * * *
 
 # 3) Przygotowanie Środowiska Bazy danych
-## 3.1) ArangoDB3-3.1.6-1_win64
+## 3.1)  instalacja ArangoDB 3.1.6
 ![](./wiki/src/wiki.ARANGDB.png)
 **Choć nie najwygodniej, najlepiej jest pobrać paczkę [zip z ArangoDB3-3.1.6-1_win64](https://www.arangodb.com/download/windows/) umożliwi to utworzenie przenośnego (portable) środowiska bazy danych**
 #### Struktura po rozpakowaniu archiwum
@@ -67,16 +68,45 @@ ArangoDB3.1.6> mkdir var\lib\arangodb3-apps
 **3) `.\ArangoDB3.1.6\usr\bin\`** - aplikacje uruchumieniowa powłoki windows
 - , **** oraz ** 1 znich będzie zawierał docelową bazę , 2 zawiera konfigurację arango  a także w każdym z plików konfiguracyjnych, oraz 3 aplikacje uruchumieniowe.
 
-#### INSTALACJA JAKO USŁUGA (Wymaga przyznania praw administratora)
-**krok 1) `ArangoDB3.1.6>icacls var /grant SYSTEM:F /t`** przyznjemy prawa
-**krok 2) `ArangoDB3.1.6>usr\bin\arangod --install-service`** dodajemy usługę po tym prcesie w liście usług systemu zobaczymy **ArangoDB - the multi-purpose database** wówczas możemy ustwaić aby była uruchamiana automatycznie z startem sytemu lub inne parametry jak dla każdej usługi systemu wndows
-**krok 3) `ArangoDB3.1.6>NET START ArangoDB`** - uruchamianie procesu z konsoli teraz można **[otworzyć serwer http://127.0.0.1:8529/](http://127.0.0.1:8529/)**
+#### INSTALACJA: a) JAKO USŁUGA (Wymaga przyznania praw administratora), b) OPCJONALNE KORZYSTANIE (bez uprawnień administratora)
+**krok 1a) `ArangoDB3.1.6>icacls var /grant SYSTEM:F /t`** przyznjemy prawa
+**krok 2a) `ArangoDB3.1.6>usr\bin\arangod --install-service`** dodajemy usługę po tym prcesie w liście usług systemu zobaczymy **ArangoDB - the multi-purpose database** wówczas możemy ustwaić aby była uruchamiana automatycznie z startem sytemu lub inne parametry jak dla każdej usługi systemu wndows
+**krok 3a) `ArangoDB3.1.6>NET START ArangoDB`** - uruchamianie procesu z konsoli teraz można **[otworzyć serwer http://127.0.0.1:8529/](http://127.0.0.1:8529/)** pamiętając że domyślnie znajduje się użytkownik **root** i baza danych **_system**
 
-#### OPCJONALNE KORZYSTANIE (bez uprawnień administratora)
+**krok 1b) `ArangoDB3.1.6> cd usr\bin`** - przchodzimy do tegoż folderu 
+**krok 2b)`bin>arangod`** - uruchamiamy apkę.. to może zająć chwilkę o pozytywnym zakończeniu zostaniemy poinformowani w następujący sposób **`INFO ArangoDB (version 3.1.6 [windows]) is ready for business. Have fun!`**
+**krok 3b) teraz można [otworzyć serwer http://127.0.0.1:8529/](http://127.0.0.1:8529/)** pamiętając że domyślnie znajduje się użytkownik **root** i baza danych **_system**
 
-**krok 1) `ArangoDB3.1.6> cd usr\bin`** - przchodzimy do tegoż folderu 
-**krok 2)`bin>arangod`** - uruchamiamy apkę.. to może zająć chwilkę o pozytywnym zakończeniu zostaniemy poinformowani w następujący sposób **`INFO ArangoDB (version 3.1.6 [windows]) is ready for business. Have fun!`**
-**krok 3) teraz można [otworzyć serwer http://127.0.0.1:8529/](http://127.0.0.1:8529/)**
+**krok 4)** Konfiguracja
+istnieje możliwość zbezpiecznia panelu adminstacyjnego za pomocą komendy **`ArangoDB3.1.6\usr\bin> arango-secure-installation`** podając hasło dla użytkownika root
+
+* * *
+* 
+## 3.2) Korzystanie z ArangoDB 3.1.6
+
+#### Tworzenie nowej bazy i użytkownika
+
+``` 
+ArangoDB3.1.6\usr\bin>arangosh
+arangosh> db._createDatabase("example");
+arangosh> var users = require("@arangodb/users");
+arangosh> users.save("root@example", "password");
+arangosh> users.grantDatabase("root@example", "example");
+```
+#### łączenie się z bazą 
+**`ArangoDB3.1.6\usr\bin> arangosh --server.username "root@example" --server.database example`**
+
+* * *
+
+## 3.6) ArangoDB HTTP: sterowniki do Node.js i JavaScript
+
+- **ArangoDB** udostępnia swoje **API** za pośrednictwem protokołu **HTTP** dzięki czemu komunikacja jest łatwa, oferuje także możliwość szyfrowania **SSL**.
+
+- **ArangoDB** wykorzystuje standardowe metody **HTTP** (np.**GET , POST , PUT , DELETE**) oraz **"patch HTTP"** - opisane w dokumencie [**RFC 5789**](https://tools.ietf.org/html/rfc5789)
+- komunikacja odbywa się za pomocą danych w formacie **JSON**
+- [pełna dokumntacja pod linkiem](https://docs.arangodb.com/3.1/HTTP/General/index.html)
+
+
 
 * * *
 
