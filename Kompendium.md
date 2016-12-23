@@ -47,34 +47,26 @@ To środowisko uruchomieniowe zaprojektowane do tworzenia wysoce skalowalnych **
 **Choć nie najwygodniej, najlepiej jest pobrać paczkę [zip z ArangoDB3-3.1.6-1_win64](https://www.arangodb.com/download/windows/) umożliwi to utworzenie przenośnego (portable) środowiska bazy danych**
 #### Struktura po rozpakowaniu archiwum
 ![](./src/wiki.ARANGDB-struktura.png)
-Zwróciłem uwagę na 3 lokalizacje **`.\var\`**, **`.\etc\`** oraz **`.\usr\bin\`** 1 znich będzie zawierał docelową bazę , 2 zawiera konfigurację arango [tu znajduje się Domumnetacja konfiguracji](https://docs.arangodb.com/Manual/Administration/Configuration/) a także w każdym z plików konfiguracyjnych, oraz 3 aplikacje uruchumieniowe.
-
-> Poniej przykład domyślnej konfiguracji głównej aplikacji `arangod.conf` -  można zmienić np (np. położenie plików bazy danych, porty do wiązania i tak dalej)
-> ```conf
-> [database] 
-> directory = @ROOTDIR@/var/lib/arangodb3 
-> [server] 
-> endpoint = tcp://127.0.0.1:8529
-> authentication = true
-> statistics = true
-> [scheduler]
-> [javascript]
-> startup-directory = @ROOTDIR@/usr/share/arangodb3/js
-> app-path = @ROOTDIR@/var/lib/arangodb3-apps
-> [foxx]
-> [log]
-> level = info
-> [cluster]
-> ```
-
-Należy się także upwnić czy po rozpakowaniu istnieją tzw katalogi życia aplikacji "Runtime" `arangod` opiera sie na ich istnieiu 
-aby je utworzyć przechodzimy do głównego katalogu ArangoDB i z konsoli wpisujemy
-```
-> mkdir var\lib\arangodb3
-> mkdir var\lib\arangodb3-apps
+Zwróciłem uwagę na 3 lokalizacje 
+ **1) `.\ArangoDB3.1.6\var\`** - **`arangod`** opiera swe działania ("Runtime") na istnienie pewnych flderów w tej lokalizacji jeżeli nie istnieją, należy je utorzyć
 
 ```
-Aby uruchomić  `>bin\arangod` to trochę może zająć czasu aby załadować wszystkie bazy danych, obiekty i aplikacje oraz środowsisko bootstrap JavaScript i wiele innych modułów kiedy to będzie gotowe konsola nas powiadomi `INFO ArangoDB (version ... [windows]) is ready for business. Have fun!` teraz można [otworzyć server http://127.0.0.1:8529/](http://127.0.0.1:8529/)
+ArangoDB3.1.6> mkdir var\lib\arangodb3
+ArangoDB3.1.6> mkdir var\lib\arangodb3-apps
 
-Istniej też możliwość zainstalować arangod jako usługi aby można go uruchamiać z CMD shell (to wymaga uprawnień administrotora)
-Najpierw tzeba przyznać prawa `>icacls var /grant SYSTEM:F /t` a następnie zainstalować usługę `>bin\arangod --install-service` teraz w usługach mamy nowy wpis **ArangoDB - the multi-purpose database** można go uruchomić z usług albo z konsoli `>NET START ArangoDB`
+```
+**2) `.\ArangoDB3.1.6\etc\` ** - to jest zbiór plików konfiguracyjnych np. **`.\etc\arangodb\arangod.conf`** zawiera główną konfigurację [tu znajduje się Domumnetacja konfiguracji](https://docs.arangodb.com/Manual/Administration/Configuration/)
+
+**3) `.\ArangoDB3.1.6\usr\bin\`** - aplikacje uruchumieniowa powłoki windows
+- , **** oraz ** 1 znich będzie zawierał docelową bazę , 2 zawiera konfigurację arango  a także w każdym z plików konfiguracyjnych, oraz 3 aplikacje uruchumieniowe.
+
+#### INSTALACJA JAKO USŁUGA (Wymaga przyznania praw administratora)
+**krok 1) `ArangoDB3.1.6>icacls var /grant SYSTEM:F /t`** przyznjemy prawa
+**krok 2) `ArangoDB3.1.6>usr\bin\arangod --install-service`** dodajemy usługę po tym prcesie w liście usług systemu zobaczymy **ArangoDB - the multi-purpose database** wówczas możemy ustwaić aby była uruchamiana automatycznie z startem sytemu lub inne parametry jak dla każdej usługi systemu wndows
+**krok 3) `ArangoDB3.1.6>NET START ArangoDB`** - uruchamianie procesu z konsoli teraz można **[otworzyć serwer http://127.0.0.1:8529/](http://127.0.0.1:8529/)**
+
+#### OPCJONALNE KORZYSTANIE (bez uprawnień administratora)
+
+**krok 1) `ArangoDB3.1.6> cd usr\bin`** - przchodzimy do tegoż folderu 
+**krok 2)`bin>arangod`** - uruchamiamy apkę.. to może zająć chwilkę o pozytywnym zakończeniu zostaniemy poinformowani w następujący sposób **`INFO ArangoDB (version 3.1.6 [windows]) is ready for business. Have fun!`**
+**krok 3) teraz można [otworzyć serwer http://127.0.0.1:8529/](http://127.0.0.1:8529/)**
