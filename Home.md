@@ -30,7 +30,7 @@ Choć niedawno Microsof w najnowszej wersji swegoż systemu powprowadzał kika n
 Wszystkie 3 pozwalają uruchomić kilka osobnych procesów w zakładkach i różnych środowisk, z tym że **Hyper** posiada w zasadzie nie ograniczone możliwości można w nim edytować i wyświetlać pliki i stron - został napisany w JavaScript przy wykorzystaniu biblioteki Electron. Natomiast **Cmder** bazuje na kodzie ConEmu, z tymże **ConEmu** ma więcej możliwości edycji, ale jest tylko emulatorem różnych konsoli, tym czasem Cmder, jest osobną konsolą zajmuje 4mb i nie wymaga instalacji.
 
 ### Dodawanie konsoli do menu kontekstowego
-> w tym celu należy uruchomić `RegEdit` i przechodzimy do gałęzi `HKEY_CLASSES_ROOT\Directory\Background\shell` następnie tworzymy nowy klucz z nazwą pogramu np `λ CMDir` następnie wewnątrz tworzymy klucz `command`, zaznaczając **klucz command** będzimy posiadlai przypisaną wartość domyślną, kturą musimy edytować. W wartoci klucza wklejamy lokalizację do naszego programu z rozszerzeniem **.EXE** i zapisujemy klikając **OK** w moim wypadku wygląda to następująco `"C:\cmd-er\Cmder.exe" "%V"` wzięcie adresu w cudzysłów wraz z dodaniem frazy `"%V"` pozwoli nam uruchumić konsolę w skazanej lokalizacji. Dodatkowo w kluczu poprzednim mozemy zmienić domyślna wartość na np `Uruchom λ-CMDir tutaj` oraz utworzyć nowy wartość ciągu nadając jemu nazwę **Icon** a w wartości dodając ścieżkę do ikony. Aby mieć pewność że wszędzie będzie działało można skopiować jeszcze cały klucz główny z sub-kluczami do 
+> w tym celu należy uruchomić `RegEdit` i przechodzimy do gałęzi `HKEY_CLASSES_ROOT\Directory\Background\shell` następnie tworzymy nowy klucz z nazwą pogramu np `λ CMDir` następnie wewnątrz tworzymy klucz `command`, zaznaczając **klucz command** będzimy posiadlai przypisaną wartość domyślną, kturą musimy edytować. W wartoci klucza wklejamy lokalizację do naszego programu z rozszerzeniem **.EXE** i zapisujemy klikając **OK** w moim wypadku wygląda to następująco `"C:\cmd-er\Cmder.exe" "%V"` wzięcie adresu w cudzysłów wraz z dodaniem frazy `"%V"` pozwoli nam uruchumić konsolę w skazanej lokalizacji. Dodatkowo w kluczu poprzednim mozemy zmienić domyślna wartość na np `Uruchom λ-CMDir tutaj` oraz utworzyć nowy wartość ciągu nadając jemu nazwę **Icon** a w wartości dodając ścieżkę do ikony.
 
 
 
@@ -60,7 +60,23 @@ Po zainstalowaniu Node.js powinieneś mieć dostęp do komendy node w wierszu po
 Tworząc cokolwiek w Node.js dobrze jest także na bierząco tworzyć dokumentacje projektu by nie pogłubić się w rónorakich funkcjach, prosesach i komendach.
 
 **Mając już zainstalowanego node.js, możemy sprawdzić jego działanie tworząc szybko prosty server**
-> W tym celu tworzymy w dowolnym miejscu na dysku nowy folder naszego projektu i uruchamiamy w nim konsolę
+> W tym celu tworzymy w dowolnym miejscu na dysku nowy folder i otwieramy go np w **VSCode** następnie tworzymy nowy plik `server.js` i wypełniamy go treścią
+> ```
+> // Import modułu HTTP 
+> var http = require('http');
+> // Definiujemy port do nasłuchiwania
+> var PORT = 8435;
+> // Tworzenie serwera i odesłanie potwierdzenia zwrotnego z żądaniem klienta
+> var server = http.createServer(function(request, response) {
+> 		// Wysłanie odpowiedzi do klienta i wyświetlenie jej na ekranie.
+> 		response.end('Twój pierwszy server HTTP napisany w Node.js');
+> });
+> //Nasłuchiwanie połączenia na zdefiniowanym porcie
+> server.listen(PORT, function() {
+> 		// wywołanie odpowiedzi gdy serwer nasłuchuje
+> 		console.log("Serwer nasłuchuje na: http://localhost:%s", PORT);
+> });
+> ```
 
 Istnieje kilka koomend niezbędnych do stworzenia ekosystemu, większość z wymieninych pozycji 
 Tworząc nowy projekt którym będziemy chcieli sie podzielić, lub z łatwością na innym komputerze wdrożyć trzba poznać 
