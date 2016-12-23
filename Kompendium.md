@@ -45,12 +45,11 @@ To środowisko uruchomieniowe zaprojektowane do tworzenia wysoce skalowalnych **
 ## 2.1) ArangoDB3-3.1.6-1_win64
 ![](./src/wiki.ARANGDB.png)
 **Choć nie najwygodniej, najlepiej jest pobrać paczkę [zip z ArangoDB3-3.1.6-1_win64](https://www.arangodb.com/download/windows/) umożliwi to utworzenie przenośnego (portable) środowiska bazy danych**
-#### Struktura po rozpakowaniu
+#### Struktura po rozpakowaniu archiwum
 ![](./src/wiki.ARANGDB-struktura.png)
+Zwróciłem uwagę na 3 lokalizacje **`.\var\`**, **`.\etc\`** oraz **`.\usr\bin\`** 1 znich będzie zawierał docelową bazę , 2 zawiera konfigurację arango [tu znajduje się Domumnetacja konfiguracji](https://docs.arangodb.com/Manual/Administration/Configuration/) a także w każdym z plików konfiguracyjnych, oraz 3 aplikacje uruchumieniowe.
 
-### 2.1.1) Instalacja
- > ** A) rozpakuj Archiwum w dowolnym miejscu pamiętając by w nzazwie ścieżki została wersja**
- > ** B) opcjonalnie można zmienić konfigurację, dostosowywując ją do potrzeb klienta `etc\arangodb\arangod.conf` ** poniej przykład domyślnej konfiguracji  - [tu znajduje się Domumnetacja konfiguracji](https://docs.arangodb.com/Manual/Administration/Configuration/) można zmienić np (np. położenie plików bazy danych, porty do wiązania i tak dalej)
+> Poniej przykład domyślnej konfiguracji głównej aplikacji `arangod.conf` -  można zmienić np (np. położenie plików bazy danych, porty do wiązania i tak dalej)
 > ```conf
 > [database] 
 > directory = @ROOTDIR@/var/lib/arangodb3 
@@ -67,6 +66,15 @@ To środowisko uruchomieniowe zaprojektowane do tworzenia wysoce skalowalnych **
 > level = info
 > [cluster]
 > ```
-> ** C) nasttępnie należy skonfigurować "czas życia aplikacji" cyli stworzyć katalogi "Runtime" **
->  **'arangod`** opiera się na istneniu pewnych katalgów w podkatalogu **var** `.\var\lib\arangodb3` i `.\var\lib\arangodb3-apps`
 
+Należy się także upwnić czy po rozpakowaniu istnieją tzw katalogi życia aplikacji "Runtime" `arangod` opiera sie na ich istnieiu 
+aby je utworzyć przechodzimy do głównego katalogu ArangoDB i z konsoli wpisujemy
+```
+> mkdir var\lib\arangodb3
+> mkdir var\lib\arangodb3-apps
+
+```
+Aby uruchomić  `>bin\arangod` to trochę może zająć czasu aby załadować wszystkie bazy danych, obiekty i aplikacje oraz środowsisko bootstrap JavaScript i wiele innych modułów kiedy to będzie gotowe konsola nas powiadomi `INFO ArangoDB (version ... [windows]) is ready for business. Have fun!` teraz można [otworzyć server http://127.0.0.1:8529/](http://127.0.0.1:8529/)
+
+Istniej też możliwość zainstalować arangod jako usługi aby można go uruchamiać z CMD shell (to wymaga uprawnień administrotora)
+Najpierw tzeba przyznać prawa `>icacls var /grant SYSTEM:F /t` a następnie zainstalować usługę `>bin\arangod --install-service` teraz w usługach mamy nowy wpis **ArangoDB - the multi-purpose database** można go uruchomić z usług albo z konsoli `>NET START ArangoDB`
