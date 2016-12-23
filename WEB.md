@@ -9,5 +9,5 @@
 >Profil **Tomoya Asai (浅井 智也)** (Dynamis でゅなみす):  [**Facebok**](https://www.facebook.com/dynamis); [**Twitter**](https://twitter.com/dynamitter)
 >
 
-## 1) HTML5.1
+## 1) HTML5.1/HTML5.2
 ### 1.1) Elementy nasłuchujące

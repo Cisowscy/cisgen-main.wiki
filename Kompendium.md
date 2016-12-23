@@ -39,3 +39,34 @@ Niedzownym elementem kożystania z GitHuba jest konieczność tworzenia wszystki
 ## 1.4) NODE.JS 
 To środowisko uruchomieniowe zaprojektowane do tworzenia wysoce skalowalnych **aplikacji internetowych**, szczególnie **serwerów www** napisanych w języku **JavaScript**. Umożliwia tworzenie aplikacji sterowanych zdarzeniami wykorzystujących asynchroniczny system wejścia-wyjścia. Jest aplikacją open source. Składa się z silnika **V8** (stworzonego przez **Google**), biblioteki **libUV** oraz kilku innych bibliotek. Został stworzony przez **Ryana Dahla** **na początku 2009 roku**, jego rozwój sponsorowany był przez firmę **Joyent**, w której pracował.
 ![](./src/wiki.NODE.png)
+
+* * *
+# 2) Przygotowanie Środowiska Bazy danych
+## 2.1) ArangoDB3-3.1.6-1_win64
+![](./src/wiki.ARANGDB.png)
+**Choć nie najwygodniej, najlepiej jest pobrać paczkę [zip z ArangoDB3-3.1.6-1_win64](https://www.arangodb.com/download/windows/) umożliwi to utworzenie przenośnego (portable) środowiska bazy danych**
+#### Struktura po rozpakowaniu
+![](./src/wiki.ARANGDB-struktura.png)
+
+### 2.1.1) Instalacja
+ > ** A) rozpakuj Archiwum w dowolnym miejscu pamiętając by w nzazwie ścieżki została wersja**
+ > ** B) opcjonalnie można zmienić konfigurację, dostosowywując ją do potrzeb klienta `etc\arangodb\arangod.conf` ** poniej przykład domyślnej konfiguracji  - [tu znajduje się Domumnetacja konfiguracji](https://docs.arangodb.com/Manual/Administration/Configuration/) można zmienić np (np. położenie plików bazy danych, porty do wiązania i tak dalej)
+> ```conf
+> [database] 
+> directory = @ROOTDIR@/var/lib/arangodb3 
+> [server] 
+> endpoint = tcp://127.0.0.1:8529
+> authentication = true
+> statistics = true
+> [scheduler]
+> [javascript]
+> startup-directory = @ROOTDIR@/usr/share/arangodb3/js
+> app-path = @ROOTDIR@/var/lib/arangodb3-apps
+> [foxx]
+> [log]
+> level = info
+> [cluster]
+> ```
+> ** C) nasttępnie należy skonfigurować "czas życia aplikacji" cyli stworzyć katalogi "Runtime" **
+>  **'arangod`** opiera się na istneniu pewnych katalgów w podkatalogu **var** `.\var\lib\arangodb3` i `.\var\lib\arangodb3-apps`
+
