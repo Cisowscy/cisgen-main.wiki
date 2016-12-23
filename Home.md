@@ -87,6 +87,9 @@ istnieje możliwość zbezpiecznia panelu adminstacyjnego za pomocą komendy **`
 
 #### Tworzenie nowej bazy i użytkownika
 
+Najprościej dokonać tego z panelu użytkownika root
+ale można także z konsoli
+
 ``` 
 ArangoDB3.1.6\usr\bin>arangosh
 arangosh> db._createDatabase("example");
@@ -94,9 +97,27 @@ arangosh> var users = require("@arangodb/users");
 arangosh> users.save("root@example", "password");
 arangosh> users.grantDatabase("root@example", "example");
 ```
-#### łączenie się z bazą 
-**`ArangoDB3.1.6\usr\bin> arangosh --server.username "root@example" --server.database example`**
+```
+ArangoDB3.1.6\usr\bin> arangosh --server.username "root@example" --server.database example
+```
+#### modele danych
+![](./wiki/src/wiki.ARANGDB-mod1.png)
+Bazy danych są zestawem kolekcji. Kolekcje przechowują zamis kreślany mianem dokumentu. Kolekcje są odpowiednikiem tabel w RDBMS a dokumenty mogą być traktowane jako wiersze w tabeli różnica polega na braku definicji kolumn/kluczy , każdy dokument w każdej kolekcji może posiadać odrębne klucze i wartości atrybutów. Dokumenty w jednej kolekcji prawdopodobnie będą posiadać zbliżoną strukturę aczkolwiek system ArangoDB nie ogranicza bazy w taki sposób, baza będzie równie szybka niezależnie jak wygąda jej struktura.
 
+| dokument | graf | klaster |
+|--------|--------|--------|
+|  JOINs      | Pattern Matching       | Multi-Master       |
+|  Transactions      | Shortest Path       |  Horizontal Scaling       |
+| Schemaless       | Distributed Graphs       |   Automatic Failover     |
+| JSON Objects       |  Nested Properties       |   Self-healing Architecture      |
+|Secondary Indexes        |  Full blown Traversals        | Query Execution Optimizer       |
+| Compact Storage       | Transactions       |  Synchronous Replication      |
+
+#### FOXX - ArangoDB
+![](https://www.arangodb.com/wp-content/uploads/2013/04/ArangoDB-Foxx-logo-bg.png) FOX jest potężnym framework-iem JavaScript pozwalającym rozszerzyć możliwości z ArangoDB. Umożliwia tworzyć mikrosericy oparte o JS możliwe do uruchominia wewnątrz bazy ArangoDB za pośrednictwem Googles ™ V8. [DOKUMENTACJA FOX ARANGODB](https://www.arangodb.com/why-arangodb/foxx/)
+![](./wiki/src/wiki.ARANGDB-Fox.png)
+
+#### AQL- język zapytań
 * * *
 
 ## 3.6) ArangoDB HTTP: sterowniki do Node.js i JavaScript
