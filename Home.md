@@ -44,8 +44,12 @@ Niedzownym elementem kożystania z GitHuba jest konieczność tworzenia wszystki
 ## 1.4) NODE.JS 
 To środowisko uruchomieniowe zaprojektowane do tworzenia wysoce skalowalnych **aplikacji internetowych**, szczególnie **serwerów www** napisanych w języku **JavaScript**. Umożliwia tworzenie aplikacji sterowanych zdarzeniami wykorzystujących asynchroniczny system wejścia-wyjścia. Jest aplikacją open source. Składa się z silnika **V8** (stworzonego przez **Google**), biblioteki **libUV** oraz kilku innych bibliotek. Został stworzony przez **Ryana Dahla** **na początku 2009 roku**, jego rozwój sponsorowany był przez firmę **Joyent**, w której pracował.
 ![](./wiki/src/wiki.NODE.png)
+Node.js w połoączeniu z aplikacjami cross-owymi, pozwala uruchomić aplikacje niemalże na każdej platformie.
+![](./wiki/src/wiki.NODE2.png)
 * * *
 # 2) Przygotowanie ekosystemu Node.js
+
+.........
 
 * * *
 
@@ -57,6 +61,14 @@ To środowisko uruchomieniowe zaprojektowane do tworzenia wysoce skalowalnych **
 ![](./wiki/src/wiki.ARANGDB-struktura.png)
 Zwróciłem uwagę na 3 lokalizacje 
  **1) `.\ArangoDB3.1.6\var\`** - **`arangod`** opiera swe działania ("Runtime") na istnienie pewnych flderów w tej lokalizacji jeżeli nie istnieją, należy je utorzyć
+> - [`arangod`](https://docs.arangodb.com/3.1/Manual/Administration/Configuration/GeneralArangod.html) - Program Servera bazy jest przeznaczony do uruchamiania procesu demona i służy połączniu róznych klientów za pomocą protokołu TCP/HTTP
+> - [`arangosh`](https://docs.arangodb.com/3.1/Manual/Administration/Arangosh/index.html) - Klient, który realizuje pętlę odczytu (rEPL) oraz zapewnia dostęp do funkcji i administrować serwerem ArangoDB.
+> - [`arangoimp`](https://docs.arangodb.com/3.1/Manual/Administration/Arangoimp.html) - program dla serwera ArangoDB. Obsługuje JSON i CSV.
+> - [`arangodump`](https://docs.arangodb.com/3.1/Manual/Administration/Arangodump.html) - narzędzie do tworzenia kopi zapasowej z bazy ArangoDB w formacie JSON.
+> - [`arangorestore`](https://docs.arangodb.com/3.1/Manual/Administration/Arangorestore.html) - narzędzie do ładowania danych z kopi zapasowej z powrotem do bazy danych ArangoDB.
+> - [`arango-dfdb`](https://docs.arangodb.com/3.1/Manual/Troubleshooting/DatafileDebugger.html) - debuger bazy danych - dla ArangoDB. Jest przeznaczony przede wszystkim do wykorzystania w trakcie rozwoju ArangoDB.
+> - [`arangobench`](https://docs.arangodb.com/3.1/Manual/Troubleshooting/Arangobench.html) - punkt odniesienia narzędzi testowych . Można go stosować do badania funkcji wydajności i serwera.
+
 
 ```
 ArangoDB3.1.6> mkdir var\lib\arangodb3
@@ -67,6 +79,8 @@ ArangoDB3.1.6> mkdir var\lib\arangodb3-apps
 
 **3) `.\ArangoDB3.1.6\usr\bin\`** - aplikacje uruchumieniowa powłoki windows
 - , **** oraz ** 1 znich będzie zawierał docelową bazę , 2 zawiera konfigurację arango  a także w każdym z plików konfiguracyjnych, oraz 3 aplikacje uruchumieniowe.
+
+
 
 #### INSTALACJA: a) JAKO USŁUGA (Wymaga przyznania praw administratora), b) OPCJONALNE KORZYSTANIE (bez uprawnień administratora)
 **krok 1a) `ArangoDB3.1.6>icacls var /grant SYSTEM:F /t`** przyznjemy prawa
@@ -113,11 +127,31 @@ Bazy danych są zestawem kolekcji. Kolekcje przechowują zamis kreślany mianem 
 |Secondary Indexes        |  Full blown Traversals        | Query Execution Optimizer       |
 | Compact Storage       | Transactions       |  Synchronous Replication      |
 
+**Istnieją 2 rodzaje kolekcji/klastrów: kolekcja Dokumentów -  (również jako zbiór wierzchołków Vertex), oraz kolekcja Krawędzi która również przechowuje zbiór dokumentów ale wraz z specjalnym atrybuteami: _from i _to , które są wykorzystywane do tworzenia relacji pomiędzy dokumentami.
+Zazwyczaj dwa dokumenty (wierzchołki) przechowywane w kolekcji dokumentów są połączone krawędzią przechowywaną w kolekcji krawędzi. Jest to model danych grafowych w arangoDB, Z koncepcji Matematycznej-Grafów w odniesieniu do bazy danych, wynika że krawędzie nie tylko mają etykiety, ale są pełnowymiarowymi dokumentami.**
+Niema możliwości łączenia elementów pomiędzy 2 bazami danych wyjątkiem jest baza `_system` której nie można usunąć i jest połączona z każdą bazą tworząc jej system zarządzania.
+##### [Dokumentacja - model danych](https://docs.arangodb.com/3.1.6/Manual/DataModeling/index.html)
+##### [Dokumentacja - indexy](https://docs.arangodb.com/3.1.6/Manual/Indexing/index.html)
+##### [Dokumentacja - grafy](https://docs.arangodb.com/3.1.6/Manual/Graphs/index.html)
+
+
 #### FOXX - ArangoDB
-![](https://www.arangodb.com/wp-content/uploads/2013/04/ArangoDB-Foxx-logo-bg.png) FOX jest potężnym framework-iem JavaScript pozwalającym rozszerzyć możliwości z ArangoDB. Umożliwia tworzyć mikrosericy oparte o JS możliwe do uruchominia wewnątrz bazy ArangoDB za pośrednictwem Googles ™ V8. [DOKUMENTACJA FOX ARANGODB](https://www.arangodb.com/why-arangodb/foxx/)
+![](https://www.arangodb.com/wp-content/uploads/2013/04/ArangoDB-Foxx-logo-bg.png) FOX jest potężnym framework-iem JavaScript pozwalającym rozszerzyć możliwości z ArangoDB. Umożliwia tworzyć mikroprocesy oparte o JS możliwe do uruchominia wewnątrz bazy ArangoDB za pośrednictwem Googles ™ V8. [DOKUMENTACJA FOX ARANGODB](https://www.arangodb.com/why-arangodb/foxx/)
 ![](./wiki/src/wiki.ARANGDB-Fox.png)
+Dodatkową ogromną zaletą jest możliwość tworzenia aplikacji webowych 2 instancjowych tzn.
+- **KLIENT <-> SERWER <-> BAZA DANYCH (standarodwy model)**
+- **KLIENT <-> BAZA DANYCH (model z wykorzystaniem architektury FOXX)**
 
 #### AQL- język zapytań
+
+Językiem zapytań w ArangoDB jest  (AQL) może być używany do pobierania i modyfikowania danych, które są przechowywane w ArangoDB. AQL jest głównie język deklaratywny, co oznacza, że zapytanie wyraża to, co wynik powinien osiągnąć, a nie jak to powinno zostać osiągnięte. AQL ma być czytelny dla człowieka i dlatego wykorzystuje słowa z języka angielskiego, dla opisu swoich procesów.  Kolejny celem projektu AQL była niezależność klienta, co oznacza, że język i składnia są takie same dla wszystkich klientów, niezależnie od języka programowania z którego klienci mogą korzystać.
+
+AQL jest podobny do Structured Query Language (SQL). AQL obsługuje odczyt i modyfikację danych kolekcji, ale nie obsługuje operacje danych (definicji) Definition, takich jak tworzenie i opuszczanie bazy danych, zbiory i indeksów. Jest to czysty język manipulacji danymi (DML), a nie język definicji danych (DDL) lub językiem kontroli danych (DCL). Składnia zapytań AQL różni się od SQL, nawet jeśli niektóre słowa kluczowe pokrywają się. Niemniej jednak, AQL powinny być łatwy do zrozumienia dla każdego ze środowisk SQL.
+##### [dokumentacja AQL - ArangoDB](https://docs.arangodb.com/3.1/AQL/)
+
+#### Interfejs HTTP - ArangoDB
+- 
+
 * * *
 
 ## 3.6) ArangoDB HTTP: sterowniki do Node.js i JavaScript
