@@ -81,8 +81,9 @@ ArangoDB3.1.6> mkdir var\lib\arangodb3-apps
 istnieje możliwość zbezpiecznia panelu adminstacyjnego za pomocą komendy **`ArangoDB3.1.6\usr\bin> arango-secure-installation`** podając hasło dla użytkownika root
 
 * * *
-* 
+
 ## 3.2) Korzystanie z ArangoDB 3.1.6
+![](./wiki/src/wiki.ARANGDB-log.png)
 
 #### Tworzenie nowej bazy i użytkownika
 
