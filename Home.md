@@ -269,6 +269,93 @@ gulp.task('styles', function () {
 Po wykonaniu komendy gulp nasze pliki wynikowe znajda się w folderze build, dodatkowo Gulp będzie cały czas reagować na zmiany w pliku main.css i za każdym razem kiedy taką zmianę wykryje automatycznie wykona ponownie zadanie styles.
 
 [DOKUMENTACJA GULP.JS](http://gulpjs.com/) i [POLSKI ARTYKUŁ O NIM](http://blog.gutek.pl/2016/02/22/co-to-jest-gulp-js-czesc-3/)
+
+### 2.2.4) [Browserify - CommonJS - modółowość JavaScript](http://browserify.org/)
+
+Browserify to jedna z najpopularniejszych implementacji CommonJS API, pozwalająca definiować moduły w kodzie JavaScript wysyłanym do przeglądarki. Narzędzie to udostępnia nam funkcję require() służącą do sczytywania zależności oraz zmienną module.exports, do której przypisujemy wynik zwracany przez moduł lub fragment kodu po zaczytaniu pliku
+#### Insalacja
+`npm install browserify -g`
+Działanie przykładowe - w naszym repozytorium tworzymy folder modules a w nim plik module.js
+`npm install browserify -S`
+```JavaScript 
+function getArray() {
+    return ['foo', 'bar'];
+}
+module.exports = getArray;
+```
+pozwoli nam to teraz w głównym pliku załadować kod z innego np.
+```JavaScript 
+var getArray = require('./modules/module.js');
+var table = getArray();
+```
+Następnie należy uruchomić Browserify, które stworzy dla nas boundle, czyli plik wynikowy. (-o -lokalizacja pliku wynikowego; -d wymuszenie podczas trybu debugwania badania kodu źródłowego)
+`browserify main.js -o build/main.js -d`
+Teraz wystarczy w naszym kodzie HTML podlinkować nowy plik
+```HTML
+<script src=”build/main.js”></script>
+```
+#### Do czego to się nadaje??
+np. jeżeli chcemy w naszym projekcie korzystać z jQuery, wystarczy teraz `npm install jquery --save` w ten sposób znajdzie się on w folderze node_modules, następnie wystarczy użyć funkcji require, gdzie zamiast ścieżki do pliku podajemy nazwę paczki z npm. 
+```JavaScript 
+var $ = require('jquery');
+```
+Niestety nie każda biblioteka znajduje się na npm lub  jest dostosowana do składni CommonJS -  w ów czas należy skorzystać z Browserify-shim.
+
+#### Browserify + GULP
+utworzenie takiego zadania/task-u dla gulpfil.js spowoduje nasłuchiwanie zmian w kodzie, i jeśli takowe nastąpią gulp automatycznie zmieni taką paczkę ..oto przykład
+```JavaScript
+var gulp = require('gulp');
+var browserify = require('browserify');
+var source = require('vinyl-source-stream');
+gulp.task('browserify', function() {
+  return browserify().bundle()
+    .pipe(source('main.js'))
+    .pipe(gulp.dest('build'));
+});
+```
+#### [DOKUMENTACJA browserify](http://browserify.org/)
+
+
+### 2.2.5) [Webpack - pozwala łatwo zarządzać zależnościami występującymi między modułami](https://webpack.js.org)
+
+#### Instalacja
+`npm install webpack -g`
+`npm install webpack --save-dev`
+utworzyć plik konfiguracyjny (webpack.config.js), dla przykładu: 
+```JavaScript
+module.exports = { entry: './file.js', output: { path: __dirname, filename: 'bundle.js' } };
+```
+[OPIS NA POLSKIM BLOGU "jego" DZIAŁANIA](http://www.merixstudio.pl/blog/chcesz-zachowac-porzadek-w-swoim-kodzie-javascript-zaprzyjaznij-sie-z-webpackiem/)
+
+### 2.2.6) [JSHint - wykrywa błędy oraz nieścisłości w kodzie, oraz egzekwuje konwencjie kodowania](http://jshint.com/)
+#### Instalacja
+`npm install -g jshint`
+`npm install --save-dev jshint`
+
+### 2.2.7) [React_Facebook - służy do tworzenia komponowalnych interfejsów użytkownika.](https://code.facebook.com/projects/176988925806765/react/) <br> [draft-js](https://facebook.github.io/draft-js/) [i  inne](https://code.facebook.com/projects/web/)
+Idealnie dopasowana jest do pracy na dużych aplikacjach które wymagają dynamicznej zmiany danych. Główna idea tej technologii polega na tworzeniu komponentów - elementów interfejsu użytkownika, które można wykorzystywać wielokrotnie. Komponenty definiują jak dane mają być prezentowane, a w przypadku ich zmiany są  po prostu ponownie renderowane.
+#### Instalacja
+` bower install --save react` lub `npm i --save react` opcjonalnie `npm i react -g`
+`npm install --save draft-js react react-dom`
+**[opis działania na polskim blogu](http://www.merixstudio.pl/blog/nie-boj-sie-reacta-poradnik-podstawy-biblioteki/)**
+
+### 2.2.8) [Angular 2]() i [Angular Material](https://material.angular.io/) oraz [Hamr.js](http://hammerjs.github.io/)
+```
+npm install angular2 -g
+npm install -g angular-cli
+npm install -g hammerjs
+npm install -g angular2-universal
+```
+### 2.2.9) [Electron](http://electron.atom.io/)
+
+### 2.2.10) [nw.js](http://nwjs.io/)
+
+### 2.2.12) [Expres.js](http://expressjs.com/)
+
+### 2.2.13) [pm2](http://pm2.keymetrics.io/) -analiza wydajności aplikacji
+
+### 2.2.14) [passportjs](passportjs) - autryzacja
+
 * * *
 
 # 3) Przygotowanie Środowiska Bazy danych
