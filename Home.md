@@ -6,6 +6,7 @@
 # 1) Przygotowania środowiska IDE
 
 ## 1.1) Instalcacja IDE programistycznego
+
 ![](./wiki/src/wiki.IDE.png)
 
 Tu nie ma jednego zdania który pakiet jest dobry a który zły, istnieje bezliku programów, a każdy daje nieco inne możliwości. Oto moja propozycja..
