@@ -1,7 +1,8 @@
 1. [[Wprowadzenie|Home]]
 2. [[cisgen-main|CisGen-main]]
+![](./wiki/src/wiki.cisgen.png)
 
-
+# Technologie
 # 1) Przygotowania środowiska IDE
 
 ## 1.1) Instalcacja IDE programistycznego
@@ -54,7 +55,7 @@ Node.js w połoączeniu z aplikacjami cross-owymi, pozwala uruchomić aplikacje 
 ![](./wiki/src/wiki.NODE2.png)
 * * *
 # 2) Przygotowanie ekosystemu Node.js
-## 2.1) ABC - START
+## 2.1)  START node.js i NPM - Node Package Menager
 **Obecnie (23 XII 2016) najnowszą stabilną wesją jest node.js v7.3.0 i od zainstalowania niego trzeba zacząć [pobierz node.js](https://nodejs.org/en/)**
 Po zainstalowaniu Node.js powinieneś mieć dostęp do komendy node w wierszu poleceń. by przetestować poprawność instalacji a azarazem sprawdzić wersję można wywołać następuącą komendę z konsoli `node - v` powinniśmy otrzymać odpowiedź `v.7.3.0`
 Tworząc cokolwiek w Node.js dobrze jest także na bierząco tworzyć dokumentacje projektu by nie pogłubić się w rónorakich funkcjach, prosesach i komendach.
@@ -112,9 +113,9 @@ Po zainstalowaniu node dobrze jest ściągnąć najnowszą wersię menadzera NPM
 > Error: Cannot find module 'lodash' 
 > ``` 	
 
+* * *
 
-Istnieje kilka koomend niezbędnych do stworzenia ekosystemu, większość z wymieninych pozycji 
-Tworząc nowy projekt którym będziemy chcieli sie podzielić, lub z łatwością na innym komputerze wdrożyć trzba poznać 
+## 2.2) EKOSYSTEM NODE - PRZYDATNE PACZKI
 
 
 * * *
