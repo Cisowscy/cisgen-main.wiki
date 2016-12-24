@@ -61,7 +61,7 @@ Tworząc cokolwiek w Node.js dobrze jest także na bierząco tworzyć dokumentac
 
 **Mając już zainstalowanego node.js, możemy sprawdzić jego działanie tworząc szybko prosty server**
 > W tym celu tworzymy w dowolnym miejscu na dysku nowy folder i otwieramy go np w **VSCode** następnie tworzymy nowy plik `server.js` i wypełniamy go treścią
-> ```
+> ```JavaScript
 > // Import modułu HTTP 
 > var http = require('http');
 > // Definiujemy port do nasłuchiwania
@@ -77,6 +77,51 @@ Tworząc cokolwiek w Node.js dobrze jest także na bierząco tworzyć dokumentac
 > 		console.log("Serwer nasłuchuje na: http://localhost:%s", PORT);
 > });
 > ```
+> Teraz po zapisie trzeba otworzyć konsole w tymże foldrze i wpisać komendę `node server.js` a następnie przejść do przeglądarki i wprowadzić adres `http://localhost:8435/` - i tyle =7 (aby zatrzymać zerwer wystarczy w konsoli podczas jego działania kliknąć `[LCtrl]`+`[C]`
+
+#### NPM - Node Package Menager
+Po zainstalowaniu node dobrze jest ściągnąć najnowszą wersię menadzera NPM w tym celu uruchamiamy konsolę i wprowadzamy **`npm install npm@latest -g`** spowoduje to zainstalowanie ostatniej stabilnej wersji, *-g* - globalnie, ten proses trochę może potrwać, następnie możemy sprawdzić wersję wpisująć **`npm - v`**.
+
+##### [`package.json`](https://docs.npmjs.com/files/package.json); [`npm-shrinkwrap.json`](https://docs.npmjs.com/cli/shrinkwrap)
+`package.json` tworzymy za pomocą komendy **[`npm init`](https://docs.npmjs.com/files/package.json)** następnie można utworzyć `npm-shrinkwrap.json` za pomocą komendy **[`npm shrinkwrap`](https://docs.npmjs.com/cli/shrinkwrap)**
+
+** Dwie podstawowe metody instalacji to domyślna lokalna jak i wymuszona globalna:** 
+- **lokalna pozwala zainstalować moduł w lokanym folderze projektu dzięki temu zostanie utworzony folder `node_modules` następnie można się z kodu tworzonej aplikacji można się odwoływać (require) do tychże modułów a także tworzyć zależności `package.json` niezbędne do rozwoju produktu-aplikacji**
+- ** niemniej aby prawidłowo móc korzystać z CLI, niezbędne jest także zainstalowanie danego modułu na koputerze, globalnie**
+
+| komenda NPM | `npm ls`, `npm la` <br> `npm ll`, `npm la nazwa` | `npm outdated -l` <br> `npm outdated -l -g`|npm install app@latest -g | npm install app |
+|--------|--------| -------|--------|--------|
+| **zastosowanie** | wyświetla drzewo zainstalowanych lokalnie modułów, z zależnościami jeśli w sufiksie podamy nazwę apki zostanie ograniczony wynik do niej | sprawdza | pobiera i instaluje globalnie  ostatnią stabilną wersję "app" | zainstaluje "app"  lokalnie |
+
+```CMD
+npm install (with no args, in package dir)
+npm install [<@scope>/]<name>
+npm install [<@scope>/]<name>@<tag>
+npm install [<@scope>/]<name>@<version>
+npm install [<@scope>/]<name>@<version range>
+npm install <tarball file>
+npm install <tarball url>
+npm install <folder>
+
+alias: npm i
+common options: [-S|--save|-D|--save-dev|-O|--save-optional] [-E|--save-exact] [--dry-run]
+```
+
+
+> **Aby sprawdzić czy dany komponet np `"lodash"` jest prawidłowo zainstalowany lokalnie można napisać w folderze naszego rpozytorium krótki skrypt `walidacja.js`**
+> ```JavaScript
+> \\ walidacja.js
+> var lodash = require('lodash');
+> var output = lodash.without([1, 2, 3], 1);
+> console.log(output);
+> ```
+> Jeżeli został poprawnie zainstalowany konsola zwróci **`[2,3]`** w przeciwnym wypadku zwróci coś podobnego do 
+> ```shell
+> walidacja.js:472 
+> 		throw err; 
+> Error: Cannot find module 'lodash' 
+> ``` 	
+
 
 Istnieje kilka koomend niezbędnych do stworzenia ekosystemu, większość z wymieninych pozycji 
 Tworząc nowy projekt którym będziemy chcieli sie podzielić, lub z łatwością na innym komputerze wdrożyć trzba poznać 
