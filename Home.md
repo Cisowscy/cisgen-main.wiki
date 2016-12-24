@@ -119,7 +119,156 @@ Po zainstalowaniu node dobrze jest ściągnąć najnowszą wersię menadzera NPM
 
 ## 2.2) EKOSYSTEM NODE - PRZYDATNE PACZKI
 
+| PLUSY | MINUSY |
+|--------|--------|
+| Asynchroniczna obsługa Wejścia/Wyjścia pozwala na jednoczesne przetwarzanie zapytań | Krzywa nauki programowania asynchronicznego|
+| Szybkość działania | Przekazywanie funkcji zwrotnych. Musimy je przekazywać niemal do każdej funkcji, co powoduje wiele poziomów zagnieżdżeń (istnieją sposoby na uniknięcie takich sytuacji np. użycie tzw. `Promises`) |
+| Tworzenie kodu w JavaScript |Nie sprawdza się przy obliczeniach intensywnie obciążających procesor |
+| Duża społeczność zgromadzona wokół Node.js |        |
+| NPM – wielki zbiór gotowych do wykorzystania modułów |        |
+| Sprawdzony przez doświadczonych graczy (wielkie koncerny) |        |
+| Świetnie nadaje się do pracy w czasie rzeczywistym|        |
 
+
+### 2.2.1) [Promises - pozwal uniknąć głebokich zagnieżdzeń wywołanych przekazywanie funkcji zwrotnych](https://www.promisejs.org/)
+
+### 2.2.2) [Babel.js - ECMAScript 6/2015](https://babeljs.io/)
+
+> **Główne nowości w ES6/ES2015**
+> - arrow functions – funkcje definiowane poprzez użycie znaków "=>" nieco odbiegają od standardowych funkcji ponieważ ich wartość this jest taka sama jak kontektu, w którym są wykonywane
+>```JavaScript
+> var sum = (a, b) => { return a+b; }
+>```
+> - ulepszona składania object literal (enchanced object literals)
+> szablon łańcuchów znaków (template string) – dzięki wykorzystaniu znaku "`" możemy teraz ciąg znaków rozbić na kilka linijek. 
+>```JavaScript
+> var greeting = „Hello”;
+> `${greeting} world!`
+>```
+> - klasy (classes) – klasy to tak naprawdę dodatkowa składnia wykorzystująca prototypowy mechanizm obiektów w JavaScript tak, aby w łatwiejszy sposób definiować moduły,
+>```JavaScript
+> class User extends Person {
+>  constructor(skills) {
+>    super(skills);
+>    this.languages = [];
+>  }
+>  getLanguages() {
+>    return this.languages;
+>    }
+>}
+>```
+> - destrukturyzacja (destructuring) – przypisywanie zmiennych na podstawie dopasowania do wzorca
+>```JavaScript
+> var [a, b] = [1, 2];
+>```
+> - let – deklaracja zmiennej, która będzie dostępna w danym bloku (w przeciwieństwie do var, które tworzy zmienna dostępną w całej funkcji, wewnątrz której jest zadeklarowana),
+> -  conts – ustawienie stałej, które w przypadku próby zmiany w dalszej części kodu spowoduje wyjątek TypeError,
+> - maps – nowy rodzaj struktury danych. W dużym skrócie, są to obiekty, które jak klucz mogą przyjąć nie tylko ciąg znaków, ale także dowolny typ danych. Istnieje również wariacja tej struktury zwana WeakMaps
+> - sets – tablica, której wartości są zawsze unikalne (duplikaty są ignorowane), podobnie jak w przypadku map, istnieje wariacja WeakSets.
+
+ECMAScript posiada kilka implementacji, najpopularniejsze to
+
+| implementacja | aplikacje | stndard |
+|--------|--------|--------|
+|V8 (JavaScript Engine)| Google Chrome, Node.js, Opera, MarkLogic. |5.1, i niektóre elementy z 6 |
+|JavaScriptCore (Nitro)|WebKit, Safari, Qt 5|5.1, i niektóre elementy z 6 |
+|Nashorn|Java|5.1|
+|Chakra|Microsoft Edge|5.1, i niektóre elementy z 6 |
+|SpiderMonkey|Firefox, the Gecko layout engine, Adobe Acrobat|5.1, i niektóre elementy z 6 oraz 7|
+|JScript 9.0|Internet Explorer, the Trident layout engine|	5.1|
+|ActionScript|Adobe Flash, Adobe Flex, Adobe AIR|4|
+|JScript .NET|Microsoft .NET Framework|3|
+
+Zatem aby zapewnić klientowi niezależnie od jego środowiska dostęp do nowej technologi, wymagany będzie jakiś framework który spełnia rolę transpilera (transform + compile) u klienta. (narzędzia, które pozwalają korzystać z najnowszych dobrodziejstw języka bez konieczności czekania na natywne implementacje.)
+
+#### Instalacja (globalna)
+```shell
+npm install -g babelify 
+# opcjonalnie można użyć  preset-es2015,  preset-es2016, preset-es2017
+npm install -g babel-preset-env
+npm install -g babel-polyfill
+npm install -g babel-preset-react
+```
+#### Instalacja (w lokalnym projekcie)
+```shell
+npm install --save-dev babelify 
+# opcjonalnie można użyć  preset-es2015,  preset-es2016, preset-es2017
+npm install --save-dev babel-preset-env
+npm install --save-dev babel-polyfill
+npm install --save-dev babel-preset-react
+```
+Opcjonalnie jeśłi kożysta się z framweorku `gulp.js` należy zmodyfikować jegoż `task` tak aby wspierał babelify:
+```JavaScript
+var gulp = require('gulp');
+var browserify = require('browserify');
+var babelify = require('babelify');
+var source = require('vinyl-source-stream');
+gulp.task('default', function() {
+  return browserify({
+entries: ['./main.js']
+})
+  .transform(babelify, {presets: ["es2015"]})
+.bundle()
+.pipe(source('main.js'))
+    .pipe(gulp.dest('build'));
+});
+```
+### 2.2.3) [Gulp.js - system do automatyzacji pracy oparty o platformę Node.js](http://gulpjs.com/)
+Gulp składa projekt w całość na podstawie wcześniej zdefiniowanych zadań oraz plików kodu podzielonych na dowolnie małe części. Najczęstsze jego zadania to
+- uruchamia deweloperski serwer do podglądu projektu,
+- odświeża nasze okno przeglądarki za każdym razem kiedy dokonamy zmian w edytorze (na wszystkich urządzeniach, które aktualnie daną stronę wyświetlają),
+- ułatwia korzystanie z takich narzędzi jak Sass, Swig i Browserify,
+- minifikuje i łączy pliki style oraz skrypty
+
+#### Instalacja
+`npm install -g gulp`
+`npm install -g gulp-cli`
+w lokalnym repozytorium 
+'npm install gulp --save-dev'
+`npm init` - twrzy plik ,package.json,, gdzie przechowywane są różne dane o naszym projekcie
+`npm install gulp --save-dev` - doddaje Gulp.js do „devDependencies” w pliku package.json.
+
+Przydatne funkcje Gulpa:
+- gulp.task – służy do definiowana naszych zadań, a jako parametry przyjmuje: nazwę zadania, tablice z zadaniami do wykonania oraz samą funkcję, gdzie zdefiniowany jest nasz kod; 
+- gulp.src – wskazuje na pliki z których korzystamy i pozwala na ich modyfikację przez pluginy wykorzystując funkcję .pipe()
+- gulp.dest – wskazuje miejsce, w którym chcemy zapisać nasze pliki wynikowe,
+- gulp.watch – służy do nasłuchiwania zmian w plikach i automatycznie uruchamia odpowiednie zadania; jako parametry przyjmuje: ścieżkę do obserwowanych plików,
+
+
+Wszystkie nasze taski/zadania definiujemy w pliku gulpfile.js. oto przykład
+```JavaScript
+var gulp = require('gulp');
+    gulp.task('default', function() {
+    console.log('Witaj!');
+});
+```
+Zadanie o nazwie default jest domyślnie podpinany pod komendę gulp, natomiast każdy o innej nazwie wywołujemy podając tę nazwę za komendą gulp.
+więc z konsoli wywołując `gulp` otrzymamy
+```shell
+λ gulp
+[16:58:03] Using gulpfile Z:\MY_PROJ\gulpfile.js
+[16:58:03] Starting 'default'...
+witaj!
+[16:58:03] Finished 'default' after 152 μs
+```
+GULP W PRAKTYCE
+`npm install gulp-autoprefixer --save-dev` utomatyczne dodawanie do naszych reguł CSS odpowiednie prefixów
+```JavaScript
+// gulpfile.js
+var gulp = require('gulp');
+var autoprefixer = require('gulp-autoprefixer');
+gulp.task('default', ['styles'], function () {
+	gulp.watch('styles/main.css', ['styles']);
+});
+gulp.task('styles', function () {
+	gulp.src('styles/main.css')
+	.pipe(autoprefixer())
+	.pipe(gulp.dest('build'));
+});
+```
+Po wykonaniu komendy gulp nasze pliki wynikowe znajda się w folderze build, dodatkowo Gulp będzie cały czas reagować na zmiany w pliku main.css i za każdym razem kiedy taką zmianę wykryje automatycznie wykona ponownie zadanie styles.
+
+[DOKUMENTACJA GULP.JS](http://gulpjs.com/) i [POLSKI ARTYKUŁ O NIM](http://blog.gutek.pl/2016/02/22/co-to-jest-gulp-js-czesc-3/)
 * * *
 
 # 3) Przygotowanie Środowiska Bazy danych
