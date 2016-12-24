@@ -86,26 +86,16 @@ Po zainstalowaniu node dobrze jest ściągnąć najnowszą wersię menadzera NPM
 `package.json` tworzymy za pomocą komendy **[`npm init`](https://docs.npmjs.com/files/package.json)** następnie można utworzyć `npm-shrinkwrap.json` za pomocą komendy **[`npm shrinkwrap`](https://docs.npmjs.com/cli/shrinkwrap)**
 
 ** Dwie podstawowe metody instalacji to domyślna lokalna jak i wymuszona globalna:** 
-- **lokalna pozwala zainstalować moduł w lokanym folderze projektu dzięki temu zostanie utworzony folder `node_modules` następnie można się z kodu tworzonej aplikacji można się odwoływać (require) do tychże modułów a także tworzyć zależności `package.json` niezbędne do rozwoju produktu-aplikacji**
-- ** niemniej aby prawidłowo móc korzystać z CLI, niezbędne jest także zainstalowanie danego modułu na koputerze, globalnie**
+- **lokalna pozwala zainstalować moduł w lokanym folderze projektu dzięki temu zostanie utworzony folder `./node_modules` następnie można się z kodu tworzonej aplikacji można się odwoływać `require("packagename")` by załadować główny moduł lub `require("packagename/lib/path/to/sub/module")` do tychże modułów a także tworzyć zależności `package.json` niezbędne do rozwoju produktu-aplikacji**
+- **niemniej aby prawidłowo móc korzystać z CLI, niezbędne jest także zainstalowanie danego modułu na komputerze, globalnie, wówczas londuje w lokalizacji `./usr/local` lub tam gdzie node jest zainstalowany**
 
-| komenda NPM | `npm ls`, `npm la` <br> `npm ll`, `npm la nazwa` | `npm outdated -l` <br> `npm outdated -l -g`|npm install app@latest -g | npm install app |
-|--------|--------| -------|--------|--------|
-| **zastosowanie** | wyświetla drzewo zainstalowanych lokalnie modułów, z zależnościami jeśli w sufiksie podamy nazwę apki zostanie ograniczony wynik do niej | sprawdza | pobiera i instaluje globalnie  ostatnią stabilną wersję "app" | zainstaluje "app"  lokalnie |
 
-```CMD
-npm install (with no args, in package dir)
-npm install [<@scope>/]<name>
-npm install [<@scope>/]<name>@<tag>
-npm install [<@scope>/]<name>@<version>
-npm install [<@scope>/]<name>@<version range>
-npm install <tarball file>
-npm install <tarball url>
-npm install <folder>
+| komenda NPM | `npm ls`, `npm la` <br> `npm ll`, `npm la <package name>` | `npm outdated -l` <br> `npm outdated -l -g`|`npm install` <br> `npm install --tag <tag>` np. <br> `npm install npm@latest -g` | `npm install <package name> -S`<br>`npm install <package name> -D`<br>`npm install <package name> -O`<br>`npm install <package name> -E` | `npm update`<br>`npm update --dev`<br>`npm update -g`<br>`npm update -S` |
+|--------|--------| --------|-------|--------|--------|
+| **zastosowanie** | wyświetla drzewo zainstalowanych lokalnie modułów, z zależnościami jeśli w sufiksie podamy nazwę apki zostanie ograniczony wynik do niej | sprawdza zainstalowane moduły (-g - globalnie) i oznajmia czy sa aktualizacje dostępne | instaluje lokalnie wszytkie zależności wymienione w pliku `package.json` druga opcja dodatkowo pozwal określić wersję pobieranych modułów np.(`npm publish --tag=beta`) inne częste tagi:`stable`, `beta`, `dev`, `canary`, `latest` w przypadku installacji `-g` oznacza instalację globalną| jeżeli chcemy by paczka znalazła się w `package.json` musimy dodać opcję `--save`używamy gdy paczka jest niezbędna do uruchomienia środowiska/aplikacji; `--save-dev` gdy paczka jest niezbędna do rozwijania, testowania, kompilowania aplikacji; `--save-optional` jak sama nazwa wskazuje; `--save-exact` zapisuje zależności z dokładną wersją;<br>Ponadto jeśli masz `npm-shrinkwrap.json` będziesz mógł wygodnie aktualizować je | tu chyba nie muszę tłumaczyć, skróty poleceń są takie jak obok z tym że `-s` aktyualizuje także plik `package.json` UWAGA: Jeśli pakiet został uaktualniony do wersji nowszej niż latest, zostanie zdegradowany .|
 
-alias: npm i
-common options: [-S|--save|-D|--save-dev|-O|--save-optional] [-E|--save-exact] [--dry-run]
-```
+###### [Pełna dokumentacja NPM (https://docs.npmjs.com/getting-started/) ](https://docs.npmjs.com/getting-started/) 
+
 
 
 > **Aby sprawdzić czy dany komponet np `"lodash"` jest prawidłowo zainstalowany lokalnie można napisać w folderze naszego rpozytorium krótki skrypt `walidacja.js`**
